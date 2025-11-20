@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Web Calculator</title>
+  <style>
+    /* ===== Basic Page Styling ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f7fc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    /* ===== Calculator Box ===== */
+    .calculator {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+      width: 320px;
+      text-align: center;
+    }
+
+    /* ===== Input Field Styling ===== */
+    input[type="number"] {
+      width: 100px;
+      padding: 8px;
+      margin: 10px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+    }
+
+    /* ===== Button Styling ===== */
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 16px;
+      border: none;
+      border-radius: 5px;
+      background-color: #3498db;
+      color: white;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #2980b9;
+    }
+
+    /* ===== Result and Error Text ===== */
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .error {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="calculator">
+    <h2>Simple Calculator</h2>
+
+    <!-- Input fields for numbers -->
+    <input type="number" id="num1" placeholder="First number" />
+    <input type="number" id="num2" placeholder="Second number" />
+
+    <!-- Buttons for operations -->
+    <div>
+      <button onclick="calculate('+')">+</button>
+      <button onclick="calculate('-')">−</button>
+      <button onclick="calculate('*')">×</button>
+      <button onclick="calculate('/')">÷</button>
+    </div>
+
+    <!-- Area to display the result -->
+    <div id="result"></div>
+  </div>
+
+  <script>
+    /*
+     * Function: calculate
+     * ---------------------
+     * Performs the calculation based on the operation selected.
+     * Handles input validation and displays the result dynamically.
+     */
+    function calculate(operation) {
+      // Get user input values
+      const num1 = parseFloat(document.getElementById("num1").value);//This method converts the string value into a floating-point number.
+      const num2 = parseFloat(document.getElementById("num2").value);
+      const resultDiv = document.getElementById("result");
+
+      // Clear previous result or error message
+      resultDiv.classList.remove("error");
+      resultDiv.textContent = "";
+
+      // Validate input fields
+      if (isNaN(num1) || isNaN(num2)) {
+        resultDiv.textContent = "⚠️ Please enter valid numbers.";
+        resultDiv.classList.add("error");
+        return; // Stop further execution
+      }
+
+      // Variable to hold the result
+      let result;
+
+      // Perform the correct operation based on user input
+      switch (operation) {
+        case "+":
+          result = num1 + num2;
+          break;
+        case "-":
+          result = num1 - num2;
+          break;
+        case "*":
+          result = num1 * num2;
+          break;
+        case "/":
+          // Prevent division by zero
+          if (num2 === 0) {
+            resultDiv.textContent = "🚫 Division by zero is not allowed!";
+            resultDiv.classList.add("error");
+            return;
+          }
+          result = num1 / num2;
+          break;
+        default:
+          resultDiv.textContent = "Invalid operation.";
+          resultDiv.classList.add("error");
+          return;
+      }
+
+      // Display the result dynamically
+      resultDiv.textContent = `Result: ${result}`;
+    }
+  </script>
+</body>
+</html>
+
